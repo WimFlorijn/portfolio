@@ -33,7 +33,7 @@ const services = [
     id: 1,
     title: 'Pytorch',
     description: {
-      en: 'Leveraging PyTorch’s flexible architecture, I have helped to create custom computer vision models to digitize historical field sketches. This solution automates the vectorization of noisy archival scans, converting them into clean, scalable vector data for map improvement.',
+      en: 'Leveraging PyTorch’s flexible architecture, I have helped to create custom computer vision models to digitize historical field sketches.',
     },
     icon: '/images/logo-pytorch.svg',
     image: null,
@@ -42,7 +42,7 @@ const services = [
     id: 2,
     title: 'Tensorflow',
     description: {
-      en: 'Utilizing TensorFlow’s production-ready ecosystem, I have worked on high-throughput time-series forecasting pipelines. These systems analyze vast historical datasets to predict future market demand, enabling dynamic inventory scaling and data-driven strategy.',
+      en: 'Utilizing TensorFlow’s production-ready ecosystem, I have worked on high-throughput time-series forecasting pipelines.',
     },
     icon: '/images/logo-tensorflow.svg',
     image: null,
