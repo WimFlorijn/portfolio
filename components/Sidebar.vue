@@ -19,7 +19,7 @@ function toggleMenu() {
         </h1>
 
         <p class="title text-center xl:block flex items-center justify-center gap-1">
-          <span class="xl:after:content-[''] after:content-[',']">ML Engineer</span>
+          <span class="xl:after:content-[''] after:content-[',']">Technology Advisor</span>
           <span>Data Scientist</span>
         </p>
       </div>

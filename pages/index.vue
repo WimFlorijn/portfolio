@@ -33,7 +33,7 @@ const services = [
     id: 1,
     title: 'Pytorch',
     description: {
-      en: 'Unleashing the power of Pytorch, I create cutting-edge AI solutions that redefine the boundaries of what\'s possible.',
+      en: 'Leveraging PyTorch’s flexible architecture, I have helped to create custom computer vision models to digitize historical field sketches. This solution automates the vectorization of noisy archival scans, converting them into clean, scalable vector data for map improvement.',
     },
     icon: '/images/logo-pytorch.svg',
     image: null,
@@ -42,11 +42,12 @@ const services = [
     id: 2,
     title: 'Tensorflow',
     description: {
-      en: 'Harnessing Tensorflow, I make groundbreaking AI algorithms tailored for the dynamic needs of corporate tech.',
+      en: 'Utilizing TensorFlow’s production-ready ecosystem, I have worked on high-throughput time-series forecasting pipelines. These systems analyze vast historical datasets to predict future market demand, enabling dynamic inventory scaling and data-driven strategy.',
     },
     icon: '/images/logo-tensorflow.svg',
     image: null,
-  }]
+  }
+]
 </script>
 
 <template>
@@ -59,7 +60,7 @@ const services = [
 
     <section class="about-text">
       <p>
-        I love working with artificial intelligence, especially in understanding language (Natural Language Processing) and helping computers 'see' (Computer Vision).
+        I love working to apply artificial intelligence, especially in understanding language (Natural Language Processing) and helping computers 'see' (Computer Vision).
       </p>
 
       <p>
