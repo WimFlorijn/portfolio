@@ -16,7 +16,16 @@ let pointerFrame = 0
 
 onMounted(() => {
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  for (const ring of survey.value.querySelectorAll('i')) {
+    ring.style.setProperty('--ring-shape-first', randomRingShape())
+    ring.style.setProperty('--ring-shape-second', randomRingShape())
+  }
 })
+
+function randomRingShape() {
+  return Array.from({ length: 4 }, () => `${(46 + Math.random() * 4).toFixed(1)}%`).join(' ')
+}
 
 function moveSurvey(event) {
   if (event.pointerType !== 'mouse' || reducedMotion?.matches) return
@@ -38,9 +47,6 @@ function moveSurvey(event) {
 
     artwork.style.setProperty('--survey-x', `${dx * proximity * .52}px`)
     artwork.style.setProperty('--survey-y', `${dy * proximity * .52}px`)
-    artwork.style.setProperty('--survey-light-x', `${50 + 85 * dx / size}%`)
-    artwork.style.setProperty('--survey-light-y', `${50 + 85 * dy / size}%`)
-    artwork.style.setProperty('--survey-glow', Math.sqrt(proximity))
   })
 }
 
