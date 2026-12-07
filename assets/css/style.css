@@ -1680,7 +1680,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .site-shell {
     display: grid;
-    grid-template-columns: minmax(245px, 23%) minmax(0, 1fr);
+    grid-template-columns: minmax(265px, 23%) minmax(0, 1fr);
     gap: 25px;
     width: calc(100% - 48px);
     max-width: 1200px;
