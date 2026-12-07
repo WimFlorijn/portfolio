@@ -1,161 +1,76 @@
 <script setup>
-useHead({
-  title: 'Resume',
+import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from '@lucide/vue'
+import { credentials, education, experience, profile, publications, skillGroups } from '~/data/profile'
+
+useSeoMeta({
+  title: 'Résumé',
+  description: 'Wim Florijn’s experience at Kadaster and Trendata, education at the University of Twente, skills, certifications, and publications.',
 })
+
+const timelines = [
+  { title: 'Experience', items: experience, icon: BriefcaseBusiness },
+  { title: 'Education', items: education, icon: GraduationCap },
+]
 </script>
 
 <template>
-  <article class="resume active" data-page="resume">
-    <header>
-      <h2 class="h2 article-title">
-        {{ $t('pageTitles.resume') }}
-      </h2>
+  <article class="resume active">
+    <header class="page-header">
+      <h1 class="h2 article-title">Résumé</h1>
+      <p>My work, what I’ve learned, and what I use along the way.</p>
     </header>
 
-    <section class="timeline">
+    <section v-for="timeline in timelines" :key="timeline.title" class="timeline page-section">
       <div class="title-wrapper">
-        <div class="icon-box">
-          <ion-icon name="book-outline" />
-        </div>
-
-        <h3 class="h3">
-          Education
-        </h3>
+        <div class="icon-box"><component :is="timeline.icon" :size="21" aria-hidden="true" /></div>
+        <h2 class="h3">{{ timeline.title }}</h2>
       </div>
-
       <ol class="timeline-list">
-        <li class="timeline-item">
-          <h4 class="h4 timeline-item-title">
-            VWO - Bilingual
-          </h4>
-
-          <span>2007 — 2013</span>
-
-          <p class="timeline-text">
-            In high school, I thrived in a program where I studied both science and technology while learning in two languages. It was an exciting and demanding setting that deepened my interest in scientific studies and improved my language skills. This experience made my educational journey very fulfilling and enjoyable.
-          </p>
-        </li>
-
-        <li class="timeline-item">
-          <h4 class="h4 timeline-item-title">
-            University of Twente - Bachelor
-          </h4>
-
-          <span>2013 — 2016</span>
-
-          <p class="timeline-text">
-            I earned my bachelor's degree in mathematics and machine learning at the University of Twente, where I sharpened my abilities to apply these areas in tackling real-world issues, preparing myself for a future in data-centric innovation.
-          </p>
-        </li>
-
-        <li class="timeline-item">
-          <h4 class="h4 timeline-item-title">
-            University of Twente - Master
-          </h4>
-
-          <span>2017 — 2019</span>
-
-          <p class="timeline-text">
-            I completed my master's in machine learning at the University of Twente with a 9/10 grade. My thesis improved ways to segment and classify search queries, showing my ability to convert data into useful insights at Trendata.
-          </p>
+        <li v-for="item in timeline.items" :key="item.role" class="timeline-item">
+          <h3 class="h4 timeline-item-title">{{ item.organization }}</h3>
+          <p class="timeline-role">{{ item.role }}</p>
+          <span>{{ item.period }}</span>
+          <p v-if="item.summary" class="timeline-text">{{ item.summary }}</p>
         </li>
       </ol>
     </section>
 
-    <section class="timeline">
-      <div class="title-wrapper">
-        <div class="icon-box">
-          <ion-icon name="book-outline" />
-        </div>
-
-        <h3 class="h3">
-          Experience
-        </h3>
+    <section id="skills" class="page-section" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <h2 id="skills-title" class="h3">Skills</h2>
+        <a :href="profile.linkedIn" class="text-link">LinkedIn <ArrowUpRight :size="15" aria-hidden="true" /></a>
       </div>
-
-      <ol class="timeline-list">
-        <li class="timeline-item">
-          <h4 class="h4 timeline-item-title">
-            Machine Learning Engineer
-          </h4>
-
-          <span>2019 — Present</span>
-
-          <p class="timeline-text">
-            Expanded on my master's research by developing an AI-driven application for real-time big-data analysis, utilized by users with support from LLMs, POS tagging, and embedding models. This system integrates a machine learning API, Django backend, and Vue frontend.
-          </p>
-        </li>
-
-        <li class="timeline-item">
-          <h4 class="h4 timeline-item-title">
-            Consultant / Machine Learning Engineer
-          </h4>
-
-          <span>2019 — Present</span>
-
-          <p class="timeline-text">
-            Working on AI models to vectorize cadastral field sketches, offering chatbot access to cadastral data and enhancing planning tools with accurate forecasts. These models, built with PyTorch and TensorFlow, are deployed using Flask/FastAPI backends.
-          </p>
-        </li>
-      </ol>
+      <div class="skills-panel">
+        <div v-for="group in skillGroups" :key="group.title">
+          <h3>{{ group.title }}</h3>
+          <ul class="skill-chips">
+            <li v-for="skill in group.items" :key="skill">{{ skill }}</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section class="skill">
-      <h3 class="h3 skills-title">
-        My skills
-      </h3>
-
-      <ul class="skills-list content-card">
-        <li class="skills-item">
-          <div class="title-wrapper">
-            <h5 class="h5">
-              Python
-            </h5>
-            <data value="95">95%</data>
-          </div>
-
-          <div class="skill-progress-bg">
-            <div class="skill-progress-fill" style="width: 95%;" />
-          </div>
+    <section class="page-section" aria-labelledby="credentials">
+      <div class="section-heading"><h2 id="credentials" class="h3">Certifications & courses</h2></div>
+      <ul class="detail-list">
+        <li v-for="credential in credentials" :key="credential.title" class="detail-row">
+          <div><h3>{{ credential.title }}</h3><p>{{ credential.issuer }}</p></div>
         </li>
+      </ul>
+    </section>
 
-        <li class="skills-item">
-          <div class="title-wrapper">
-            <h5 class="h5">
-              Tensorflow
-            </h5>
-            <data value="85">85%</data>
-          </div>
-
-          <div class="skill-progress-bg">
-            <div class="skill-progress-fill" style="width: 85%;" />
-          </div>
-        </li>
-
-        <li class="skills-item">
-          <div class="title-wrapper">
-            <h5 class="h5">
-              Consulting
-            </h5>
-            <data value="90">90%</data>
-          </div>
-
-          <div class="skill-progress-bg">
-            <div class="skill-progress-fill" style="width: 90%;" />
-          </div>
-        </li>
-
-        <li class="skills-item">
-          <div class="title-wrapper">
-            <h5 class="h5">
-              Vue
-            </h5>
-            <data value="80">80%</data>
-          </div>
-
-          <div class="skill-progress-bg">
-            <div class="skill-progress-fill" style="width: 80%;" />
-          </div>
+    <section id="publications" class="page-section" aria-labelledby="publications-title">
+      <div class="section-heading"><h2 id="publications-title" class="h3">Publications</h2></div>
+      <ul class="detail-list">
+        <li v-for="publication in publications" :key="publication.title">
+          <a :href="publication.url" class="detail-row detail-link">
+            <div>
+              <p class="work-meta">{{ publication.issuer }}</p>
+              <h3>{{ publication.title }}</h3>
+              <p>{{ publication.summary }}</p>
+            </div>
+            <ArrowUpRight :size="19" aria-hidden="true" />
+          </a>
         </li>
       </ul>
     </section>

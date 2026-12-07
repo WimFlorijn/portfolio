@@ -1,0 +1,56 @@
+export const categories = ['Computer Vision', 'Chatbots', 'Market Intelligence']
+
+export const projects = [
+  {
+    slug: 'loki',
+    title: 'Loki',
+    organization: 'Kadaster',
+    category: 'Chatbots',
+    summary: 'A chatbot that lets people ask questions about Dutch geographic data in their own words.',
+    url: 'https://labs.kadaster.nl/innovatie/lokiv3/loki_v3/',
+    image: '/images/work/loki.webp',
+  },
+  {
+    slug: 'trendata-insights',
+    title: 'Trendata Insights',
+    organization: 'Trendata',
+    category: 'Market Intelligence',
+    summary: 'A market intelligence platform that uses search behaviour to help teams understand what people are looking for.',
+    url: 'https://trendata.io/',
+    image: '/images/work/trendata-insights.webp',
+  },
+  {
+    slug: 'device-finder',
+    title: 'Device Finder',
+    organization: 'Beekman',
+    category: 'Computer Vision',
+    summary: 'A photo-based tool for identifying device types and models from appliance labels.',
+    url: 'https://wimflorijn.nl/scanner',
+    image: '/images/work/device-finder.webp',
+  },
+  {
+    slug: 'kadastrale-kaart-next',
+    title: 'Kadastrale Kaart Next',
+    organization: 'Kadaster',
+    category: 'Computer Vision',
+    summary: 'Reading handwritten measurements and tracing boundaries in historical field sketches to help renew the Dutch cadastral map.',
+    url: 'https://www.kadaster.nl/over-ons/beleid/algoritmeregister/kadastrale-kaart-next',
+    image: '/images/work/kadastrale-kaart-next.webp',
+  },
+  {
+    slug: 'trendata-chat',
+    title: 'Trendata Chat',
+    organization: 'Trendata',
+    category: 'Chatbots',
+    summary: 'A chatbot that helps residents of Dutch municipalities find support when they’re dealing with debt.',
+    image: '/images/work/trendata-chat.webp',
+  },
+  {
+    slug: 'technical-drawings',
+    title: 'Technical Drawings',
+    category: 'Computer Vision',
+    summary: 'A tool that uses computer vision to pull useful details and specifications out of technical drawings.',
+    url: 'https://wimflorijn.nl/scanner/views',
+    image: '/images/work/technical-drawings.webp',
+  },
+]

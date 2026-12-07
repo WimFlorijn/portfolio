@@ -1,55 +1,26 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-const { locale } = useI18n({ useScope: 'global' })
+import { profile } from '~/data/profile'
 
 useHead({
-  htmlAttrs: {
-    lang: locale,
-  },
-  titleTemplate: (pageTitle) => {
-    return pageTitle ? `${pageTitle} - Wim Florijn` : 'Wim Florijn'
-  },
-  link: [
-    {
-      rel: 'icon', type: 'image/png', href: '/favicon.ico',
-    },
-    {
-      rel: 'preconnect',
-      href: 'https://fonts.googleapis.com',
-    },
-    {
-      rel: 'preconnect',
-      href: 'https://fonts.gstatic.com',
-    },
-    {
-      rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap',
-      crossorigin: '',
-    },
-  ],
-  script: [
-    {
-      src: 'https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js',
-      body: false,
-      type: 'module',
-    },
-    {
-      src: 'https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js',
-      body: false,
-      nomodule: true,
-    },
-  ],
+  titleTemplate: title => title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.role}`,
+})
+useSeoMeta({
+  ogType: 'website',
+  ogSiteName: profile.name,
+  ogImage: 'https://wimflorijn.nl/images/my-profile-picture.webp',
+  twitterCard: 'summary',
 })
 </script>
 
 <template>
-  <main class="relative">
-    <notifications class="mt-4 me-4"/>
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div class="site-shell">
     <Sidebar />
     <div class="main-content">
       <Navbar />
-      <slot />
+      <main id="page-content" tabindex="-1">
+        <slot />
+      </main>
     </div>
-    <CookieBar />
-  </main>
+  </div>
 </template>

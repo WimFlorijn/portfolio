@@ -1,2 +1,10 @@
+.git
 .nuxt
+.output
 node_modules
+dist
+.agents
+.aws
+.codex
+.idea
+.env*

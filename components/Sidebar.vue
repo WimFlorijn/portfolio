@@ -1,112 +1,51 @@
 <script setup>
-let isOpen = ref(true)
+import { ChevronDown, Code2, Mail, MapPin, SquareArrowOutUpRight } from '@lucide/vue'
+import { profile } from '~/data/profile'
 
-function toggleMenu() {
-  isOpen = !isOpen
-}
+const expanded = ref(false)
+
+const contacts = [
+  { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
+  { label: 'LinkedIn', value: profile.name, href: profile.linkedIn, icon: SquareArrowOutUpRight },
+  { label: 'GitHub', value: 'WimFlorijn', href: profile.github, icon: Code2 },
+  { label: 'Based in', value: profile.location, icon: MapPin },
+]
 </script>
 
 <template>
-  <aside class="sidebar" :class="{ active: isOpen }">
-    <div class="sidebar-info">
-      <figure class="avatar-box">
-        <img src="/images/my-profile-picture.png" alt="Wim Florijn">
-      </figure>
+  <aside class="sidebar" :class="{ active: expanded }" aria-label="Profile">
+    <div class="sidebar-content">
+      <div class="sidebar-info">
+        <figure class="avatar-box">
+          <img src="/images/my-profile-picture.webp" alt="Wim Florijn" width="360" height="360"
+               fetchpriority="high">
+        </figure>
 
-      <div class="info-content">
-        <h1 class="name" title="Wim Florijn">
-          Wim Florijn
-        </h1>
+        <div class="info-content">
+          <NuxtLink to="/" class="name">{{ profile.name }}</NuxtLink>
+          <p class="title">{{ profile.role }}</p>
+        </div>
 
-        <p class="title text-center xl:block flex items-center justify-center gap-1">
-          <span class="xl:after:content-[''] after:content-[',']">Technology Advisor</span>
-          <span>Data Scientist</span>
-        </p>
+        <button type="button" class="info_more-btn" aria-controls="profile-contacts" :aria-expanded="expanded"
+                :aria-label="expanded ? 'Hide contacts' : 'Show contacts'" @click="expanded = !expanded">
+          <span>{{ expanded ? 'Hide contacts' : 'Show contacts' }}</span>
+          <ChevronDown :size="16" aria-hidden="true" />
+        </button>
       </div>
 
-      <button class="info_more-btn" @click="isOpen = !isOpen">
-        <span>Show Contacts</span>
-
-        <ion-icon name="chevron-down"/>
-      </button>
-    </div>
-
-    <div class="sidebar-info_more">
-      <div class="separator"/>
-
-      <ul class="contacts-list">
-        <li class="contact-item">
-          <div class="icon-box">
-            <ion-icon name="mail-outline"/>
-          </div>
-
-          <div class="contact-info">
-            <p class="contact-title">
-              Email
-            </p>
-
-            <a href="mailto:wimflorijn@hotmail.com" class="contact-link">wimflorijn@hotmail.com</a>
-          </div>
-        </li>
-
-        <li class="contact-item">
-          <div class="icon-box">
-            <ion-icon name="logo-github"/>
-          </div>
-
-          <div class="contact-info">
-            <p class="contact-title">
-              Github
-            </p>
-
-            <a href="https://github.com/WimFlorijn" class="contact-link" target="_blank">WimFlorijn</a>
-          </div>
-        </li>
-
-        <li class="contact-item">
-          <div class="icon-box">
-            <ion-icon name="logo-linkedin"/>
-          </div>
-
-          <div class="contact-info">
-            <p class="contact-title">
-              Linkedin
-            </p>
-
-            <a href="https://www.linkedin.com/in/wim-florijn-592733115/" class="contact-link" target="_blank">Wim
-              Florijn</a>
-          </div>
-        </li>
-
-        <li class="contact-item">
-          <div class="icon-box">
-            <ion-icon name="location-outline"/>
-          </div>
-
-          <div class="contact-info">
-            <p class="contact-title">
-              Location
-            </p>
-
-            <address>Apeldoorn, Netherlands</address>
-          </div>
-        </li>
-      </ul>
-
-      <div class="separator"/>
-
-      <ul class="social-list">
-        <li class="social-item">
-          <NuxtLink to="https://www.instagram.com" class="social-link" target="_blank">
-            <ion-icon name="logo-instagram"/>
-          </NuxtLink>
-        </li>
-        <li class="social-item">
-          <NuxtLink to="https://www.twitter.com" class="social-link" target="_blank">
-            <ion-icon src="/images/logo-x.svg"/>
-          </NuxtLink>
-        </li>
-      </ul>
+      <div id="profile-contacts" class="sidebar-info_more">
+        <div class="separator" />
+        <ul class="contacts-list">
+          <li v-for="contact in contacts" :key="contact.label" class="contact-item">
+            <div class="icon-box"><component :is="contact.icon" :size="17" aria-hidden="true" /></div>
+            <div class="contact-info">
+              <p class="contact-title">{{ contact.label }}</p>
+              <a v-if="contact.href" :href="contact.href" class="contact-link">{{ contact.value }}</a>
+              <address v-else>{{ contact.value }}</address>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </aside>
 </template>

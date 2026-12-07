@@ -1,48 +1,18 @@
 <script setup>
-
+const links = [
+  { to: '/', label: 'About' },
+  { to: '/portfolio', label: 'Work' },
+  { to: '/resume', label: 'Résumé' },
+  { to: '/contact', label: 'Contact' },
+]
 </script>
 
 <template>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <ul class="navbar-list">
-      <li class="navbar-item">
-        <NuxtLink to="/" class="navbar-link">
-          {{ $t('pageTitles.about') }}
-        </NuxtLink>
-      </li>
-
-      <li class="navbar-item">
-        <NuxtLink to="/portfolio" class="navbar-link">
-          {{ $t('pageTitles.portfolio') }}
-        </NuxtLink>
-      </li>
-
-      <li class="navbar-item">
-        <NuxtLink to="/resume" class="navbar-link">
-          {{ $t('pageTitles.resume') }}
-        </NuxtLink>
-      </li>
-
-      <li v-show="false" class="navbar-item">
-        <NuxtLink to="/blog" class="navbar-link">
-          {{ $t('pageTitles.blog') }}
-        </NuxtLink>
-      </li>
-
-      <li class="navbar-item">
-        <NuxtLink to="/contact" class="navbar-link">
-          {{ $t('pageTitles.contact') }}
-        </NuxtLink>
+      <li v-for="link in links" :key="link.to">
+        <NuxtLink :to="link.to" class="navbar-link">{{ link.label }}</NuxtLink>
       </li>
     </ul>
   </nav>
 </template>
-
-<style scoped>
-a.router-link-active {
-  font-weight: bold;
-}
-a.router-link-exact-active {
-  color: var(--vegas-gold);
-}
-</style>
