@@ -31,24 +31,12 @@ body {
 
 #page-content:focus, .page-header h1:focus { outline: none; }
 
-.about {
-  position: relative;
-  isolation: isolate;
-}
-
 .hero {
   position: relative;
   overflow: hidden;
   border: 1px solid #453b2c;
   border-radius: 17px;
   padding: clamp(24px, 5vw, 48px);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   background: radial-gradient(ellipse at 92% 18%, #6954354f, transparent 68%), #22211f;
 }
 

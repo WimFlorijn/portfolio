@@ -13,8 +13,8 @@ const focus = [
 
 <template>
   <article class="about active">
-    <NeuralBackground />
     <header class="hero">
+      <NeuralBackground />
       <div class="hero-content">
         <p class="eyebrow"><span class="signal" /> Machine Learning Engineer</p>
         <h1>I build AI for<br><em>real-world work.</em></h1>
