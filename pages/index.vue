@@ -13,7 +13,7 @@ const focus = [
 
 <template>
   <article class="about active">
-    <SwimmingJellyfish />
+    <NeuralBackground />
     <header class="hero">
       <div class="hero-content">
         <p class="eyebrow"><span class="signal" /> Machine Learning Engineer</p>
