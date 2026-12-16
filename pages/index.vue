@@ -9,59 +9,12 @@ const focus = [
   { title: 'Language & search', detail: 'Making it easier to find answers with the words you’d actually use.', icon: TextSearch },
   { title: 'Market intelligence', detail: 'Finding patterns in what people search for and what changes over time.', icon: ChartNoAxesCombined },
 ]
-
-const survey = ref(null)
-let reducedMotion
-let pointerFrame = 0
-
-onMounted(() => {
-  reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-  for (const ring of survey.value.querySelectorAll('i')) {
-    ring.style.setProperty('--ring-shape-first', randomRingShape())
-    ring.style.setProperty('--ring-shape-second', randomRingShape())
-  }
-})
-
-function randomRingShape() {
-  return Array.from({ length: 4 }, () => `${(46 + Math.random() * 4).toFixed(1)}%`).join(' ')
-}
-
-function moveSurvey(event) {
-  if (event.pointerType !== 'mouse' || reducedMotion?.matches) return
-
-  const { currentTarget, clientX, clientY } = event
-  cancelAnimationFrame(pointerFrame)
-  pointerFrame = requestAnimationFrame(() => {
-    const artwork = survey.value
-    const bounds = currentTarget.getBoundingClientRect()
-    const size = artwork.offsetWidth
-    const dx = clientX - (bounds.left + artwork.offsetLeft + size / 2)
-    const dy = clientY - (bounds.top + artwork.offsetTop)
-    const proximity = Math.max(0, 1 - Math.hypot(dx, dy) / (size * .72))
-
-    if (!proximity) {
-      resetSurvey()
-      return
-    }
-
-    artwork.style.setProperty('--survey-x', `${dx * proximity * .52}px`)
-    artwork.style.setProperty('--survey-y', `${dy * proximity * .52}px`)
-  })
-}
-
-function resetSurvey() {
-  cancelAnimationFrame(pointerFrame)
-  survey.value?.removeAttribute('style')
-}
-
-onBeforeUnmount(resetSurvey)
 </script>
 
 <template>
   <article class="about active">
-    <header class="hero" @pointermove.passive="moveSurvey" @pointerleave="resetSurvey" @pointercancel="resetSurvey">
-      <div ref="survey" class="hero-survey" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+    <SwimmingJellyfish />
+    <header class="hero">
       <div class="hero-content">
         <p class="eyebrow"><span class="signal" /> Machine Learning Engineer</p>
         <h1>I build AI for<br><em>real-world work.</em></h1>
