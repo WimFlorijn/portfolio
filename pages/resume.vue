@@ -3,7 +3,7 @@ import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from '@lucide/vue'
 import { credentials, education, experience, profile, publications, skillGroups } from '~/data/profile'
 
 useSeoMeta({
-  title: 'Résumé',
+  title: 'Resume',
   description: 'Wim Florijn’s experience at Kadaster and Trendata, education at the University of Twente, skills, certifications, and publications.',
 })
 
@@ -16,7 +16,7 @@ const timelines = [
 <template>
   <article class="resume active">
     <header class="page-header">
-      <h1 class="h2 article-title">Résumé</h1>
+      <h1 class="h2 article-title">Resume</h1>
       <p>My work, what I’ve learned, and what I use along the way.</p>
     </header>
 

@@ -2,7 +2,7 @@
 const links = [
   { to: '/', label: 'About' },
   { to: '/portfolio', label: 'Work' },
-  { to: '/resume', label: 'Résumé' },
+  { to: '/resume', label: 'Resume' },
   { to: '/contact', label: 'Contact' },
 ]
 </script>
