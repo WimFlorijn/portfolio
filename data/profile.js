@@ -55,15 +55,45 @@ export const credentials = [
 
 export const publications = [
   {
+    title: 'Harnessing AI for Responsible Land Surveying and Administration',
+    issuer: 'FIG · 2025',
+    summary: 'How Kadaster uses AI in land administration, with a focus on responsible and sustainable practices.',
+    url: 'https://www.fig.net/resources/proceedings/fig_proceedings/fig2025/papers/ts08d/TS08D_vos_florijn_et_al_13388.pdf',
+  },
+  {
+    title: 'Renewal of the Cadastral Map of the Netherlands, an Iterative Adjustment Approach',
+    issuer: 'FIG · 2022',
+    summary: 'A step-by-step approach to making the Dutch cadastral map more accurate.',
+    url: 'https://www.fig.net/resources/proceedings/fig_proceedings/fig2022/papers/ts08g/TS08G_van_den_heuvel_lucassen_et_al_11408.pdf',
+  },
+  {
+    title: 'Sensor Registry as a Base Layer for Smart Cities',
+    issuer: 'ISPRS Archives · 2021',
+    summary: 'Why a registry of sensors in public space matters: what they measure, and for whom.',
+    url: 'https://isprs-archives.copernicus.org/articles/XLVI-4-W1-2021/115/2021/',
+  },
+  {
     title: 'Rebuilding the Cadastral Map of the Netherlands: The Artificial Intelligence Solution',
     issuer: 'FIG · 2021',
     summary: 'How computer vision can help read historic surveying sketches and update the Dutch cadastral map.',
     url: 'https://www.fig.net/resources/proceedings/fig_proceedings/fig2021/papers/nl01/NL01_jeroen_florijn_et_al_11000.pdf',
   },
   {
+    title: 'Rebuilding the Cadastral Map of the Netherlands: The Artificial Intelligence Solution',
+    issuer: 'FIG · 2020',
+    summary: 'The first paper on using AI to help rebuild the Dutch cadastral map.',
+    url: 'https://www.fig.net/resources/proceedings/fig_proceedings/fig2020/papers/ts08h/TS08H_franken_florijn_et_al_10523.pdf',
+  },
+  {
     title: 'Information Retrieval by Semantically Grouping Search Query Data',
     issuer: 'University of Twente · 2019',
     summary: 'My master’s thesis on grouping search queries by meaning to make related information easier to find.',
     url: 'https://essay.utwente.nl/fileshare/file/77413/Florijn_EEMCS.pdf',
+  },
+  {
+    title: 'Benchmarking of Automated Planners: Which Planner Suits You Best?',
+    issuer: 'University of Twente · 2016',
+    summary: 'My bachelor’s paper on comparing different kinds of automated planning software.',
+    url: 'https://fmt.ewi.utwente.nl/media/110.pdf',
   },
 ]
