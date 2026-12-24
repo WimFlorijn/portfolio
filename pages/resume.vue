@@ -17,7 +17,7 @@ const timelines = [
   <article class="resume active">
     <header class="page-header">
       <h1 class="h2 article-title">Resume</h1>
-      <p>My work, what I’ve learned, and what I use along the way.</p>
+      <p>My work, what I’ve learned, and where I can help.</p>
     </header>
 
     <section v-for="timeline in timelines" :key="timeline.title" class="timeline page-section">

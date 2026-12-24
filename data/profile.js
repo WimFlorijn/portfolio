@@ -10,15 +10,15 @@ export const profile = {
 export const experience = [
   {
     organization: 'Kadaster',
-    role: 'Advisor / Machine Learning',
+    role: 'AI Advisor',
     period: 'Aug 2019 – Present',
-    summary: 'I work on ways to read historical field sketches, make geographic data easier to ask questions about, and improve planning with forecasts.',
+    summary: 'I advise on how AI can make geographic information more accessible and support better planning.',
   },
   {
     organization: 'Trendata',
-    role: 'Machine Learning Engineer',
+    role: 'AI Engineer',
     period: 'Mar 2019 – Present',
-    summary: 'I build market intelligence tools that turn search behaviour into insights people can use, from search-query analysis to the APIs that power the product.',
+    summary: 'I work with market intelligence tools that help organizations understand what people are looking for.',
   },
   {
     organization: 'Trendata',
