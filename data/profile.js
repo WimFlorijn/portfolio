@@ -94,6 +94,6 @@ export const publications = [
     title: 'Benchmarking of Automated Planners: Which Planner Suits You Best?',
     issuer: 'University of Twente · 2016',
     summary: 'My bachelor’s paper on comparing different kinds of automated planning software.',
-    url: 'https://fmt.ewi.utwente.nl/media/110.pdf',
+    url: 'https://web.archive.org/web/20241208061752/https://fmt.ewi.utwente.nl/media/110.pdf',
   },
 ]
