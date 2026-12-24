@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Wim Florijn',
-  role: 'Machine Learning Engineer',
+  role: 'AI Engineer',
   location: 'Apeldoorn, Netherlands',
   email: 'wimflorijn@hotmail.com',
   linkedIn: 'https://www.linkedin.com/in/wim-florijn-592733115/',
@@ -40,9 +40,9 @@ export const education = [
 ]
 
 export const skillGroups = [
-  { title: 'Focus areas', items: ['Artificial intelligence', 'Machine learning', 'Natural language processing', 'Computer vision', 'Time-series forecasting'] },
-  { title: 'Tools', items: ['Python', 'PyTorch', 'TensorFlow', 'Azure', 'FastAPI', 'Flask', 'Django', 'Vue'] },
-  { title: 'Professional skills', items: ['Consulting', 'DevOps', 'English'] },
+  { title: 'Advice', items: ['AI strategy', 'Technology consulting', 'Solution design'] },
+  { title: 'Expertise', items: ['Artificial intelligence', 'Data science', 'Geographic data', 'Market intelligence'] },
+  { title: 'Delivery', items: ['From prototype to production', 'Cloud & DevOps'] },
 ]
 
 export const credentials = [

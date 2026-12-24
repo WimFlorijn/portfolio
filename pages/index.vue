@@ -1,13 +1,13 @@
 <script setup>
-import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, ScanLine, TextSearch } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight, Compass, Lightbulb, Route } from '@lucide/vue'
 
-const description = 'I’m Wim Florijn, a machine learning engineer in Apeldoorn. I build tools that make maps, images, and search data easier to use.'
-useSeoMeta({ description, ogTitle: 'Wim Florijn · Machine Learning Engineer', ogDescription: description })
+const description = 'I’m Wim Florijn, an AI engineer in Apeldoorn. I work with tools that make maps, images, and search data easier to use.'
+useSeoMeta({ description, ogTitle: 'Wim Florijn · AI Engineer', ogDescription: description })
 
 const focus = [
-  { title: 'Computer vision', detail: 'Teaching computers to read what’s in old maps, photos, and drawings.', icon: ScanLine },
-  { title: 'Language & search', detail: 'Making it easier to find answers with the words you’d actually use.', icon: TextSearch },
-  { title: 'Market intelligence', detail: 'Finding patterns in what people search for and what changes over time.', icon: ChartNoAxesCombined },
+  { title: 'AI strategy', detail: 'Helping organizations decide where AI is worth using, and where it isn’t.', icon: Compass },
+  { title: 'Solution design', detail: 'Turning a practical problem into a clear plan for data and AI.', icon: Lightbulb },
+  { title: 'From idea to use', detail: 'Guiding AI projects from a first experiment to something people use every day.', icon: Route },
 ]
 </script>
 
@@ -16,9 +16,9 @@ const focus = [
     <header class="hero">
       <NeuralBackground />
       <div class="hero-content">
-        <p class="eyebrow"><span class="signal" /> Machine Learning Engineer</p>
+        <p class="eyebrow"><span class="signal" /> AI Engineer</p>
         <h1>I build AI for<br><em>real-world work.</em></h1>
-        <p class="hero-intro">I’m Wim. I build tools that read old maps, find answers in everyday language, and show how markets are changing.</p>
+        <p class="hero-intro">I’m Wim. I work with tools that read old maps, find answers in everyday language, and show how markets are changing.</p>
         <div class="action-row">
           <NuxtLink to="/contact" class="action action-gold">Get in touch <ArrowUpRight :size="16" aria-hidden="true" /></NuxtLink>
           <NuxtLink to="/portfolio" class="action action-quiet">See projects <ArrowRight :size="16" aria-hidden="true" /></NuxtLink>
