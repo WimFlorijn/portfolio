@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Wim Florijn',
-  role: 'AI Engineer',
+  role: 'AI Consultant',
   location: 'Apeldoorn, Netherlands',
   email: 'wimflorijn@hotmail.com',
   linkedIn: 'https://www.linkedin.com/in/wim-florijn-592733115/',
