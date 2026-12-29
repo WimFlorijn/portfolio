@@ -13,14 +13,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 88% 16%, transparent 10.9rem, #ffdb8359 11rem 11.08rem, transparent 11.2rem),
-    radial-gradient(circle at 88% 16%, transparent 14.9rem, #ffdb832e 15rem 15.08rem, transparent 15.2rem),
-    radial-gradient(circle at 4% 88%, transparent 12.9rem, #8fd8de47 13rem 13.08rem, transparent 13.2rem),
-    radial-gradient(circle at 88% 16%, #e0a743b3, #a8712a61 7rem, transparent 17rem),
-    radial-gradient(circle at 4% 88%, #3d9aa694, #23636d57 8rem, transparent 19rem),
-    radial-gradient(circle at 8% 30%, #b7793a70, transparent 15rem),
-    radial-gradient(circle at 96% 72%, #c98f3b66, transparent 14rem),
-    radial-gradient(circle at 50% 52%, #35575e4d, transparent 24rem);
+    radial-gradient(circle at 88% 12%, #a8712a40, transparent 26rem),
+    radial-gradient(circle at 4% 88%, #2f7f8a38, transparent 26rem),
+    radial-gradient(circle at 8% 30%, #b7793a24, transparent 22rem);
 }
 
 :focus-visible {
@@ -320,10 +315,10 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   }
 }
 
-/* Dark glass: clear enough for the light behind it, with a bright edge where light falls on it. */
+/* Dark panels with a hint of glass: a little light comes through and the top edge is brighter. */
 :root {
-  --glass-edge: inset 0 1px 0 #ffffff52, inset 1px 0 0 #ffffff1f, inset -1px -1px 0 #ffffff12;
-  --glass-sheen: linear-gradient(155deg, #ffffff26, #ffffff08 30%, #ffffff00 60%, #ffffff0d);
+  --glass-edge: inset 0 1px 0 #ffffff1f;
+  --glass-sheen: linear-gradient(155deg, #ffffff12, #ffffff03 40%, #ffffff00 70%);
 }
 .sidebar, article, .navbar {
   border-color: #ffffff1f;
@@ -331,18 +326,18 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   backdrop-filter: blur(22px) saturate(170%);
 }
 .sidebar, article {
-  background: var(--glass-sheen), #17191e8f;
-  box-shadow: var(--glass-edge), 0 18px 44px #0007;
+  background: var(--glass-sheen), #1b1c1fd1;
+  box-shadow: var(--glass-edge), 0 14px 36px #0004;
 }
 .navbar {
-  background: var(--glass-sheen), #1c1f249e;
-  box-shadow: var(--glass-edge), 0 10px 30px #0008;
+  background: var(--glass-sheen), #202226c7;
+  box-shadow: var(--glass-edge), 0 -7px 28px #0004;
 }
 .hero, .work-card, .focus-card, .skills-panel, .detail-row, .filter-chip, .skill-chips li, .info-content .title,
 .icon-box, .action-quiet, .form-input {
-  border: 1px solid #ffffff1f;
-  background: linear-gradient(150deg, #ffffff1f, #ffffff08 45%, #ffffff0f), #14161a4d;
-  box-shadow: inset 0 1px 0 #ffffff33, 0 6px 18px #0003;
+  border: 1px solid #ffffff1c;
+  background: linear-gradient(150deg, #ffffff0f, #ffffff04), #2224264d;
+  box-shadow: inset 0 1px 0 #ffffff14;
 }
 .icon-box::before, .info_more-btn::before { content: none; }
 .info_more-btn {
@@ -352,30 +347,17 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   box-shadow: none;
   color: #ffdb83;
 }
-.hero { background: linear-gradient(150deg, #ffffff1c, #ffffff05 45%, #ffdb8314), #14161a59; }
-.action-gold {
-  background: linear-gradient(180deg, #ffeab8, #ffd46f);
-  box-shadow: inset 0 1px 0 #fffc, 0 6px 20px #ffdb8338;
-}
+.hero { background: radial-gradient(ellipse at 92% 18%, #a67d4133, transparent 68%), linear-gradient(145deg, #ffffff0d, #ffffff01), #22242666; }
 .filter-chip:is([aria-pressed='true'], :hover) {
-  border-color: #ffdb8399;
-  background: linear-gradient(150deg, #ffdb8347, #ffdb8314), #14161a4d;
-  box-shadow: inset 0 1px 0 #ffe6aa73, 0 0 18px #ffdb831f;
+  border-color: #ac8d52;
+  background: linear-gradient(145deg, #ffdb8329, #ffdb830a), #2d281f80;
+  box-shadow: inset 0 1px 0 #ffe6aa2e;
 }
 .work-card:is(:hover, :focus-visible), .detail-link:hover {
-  border-color: #ffdb8380;
-  box-shadow: inset 0 1px 0 #ffe6aa66, 0 12px 30px #0006;
+  border-color: #ae8b48;
+  box-shadow: inset 0 1px 0 #ffffff14, 0 9px 24px #0005;
 }
 
-@media (max-width: 1023px) {
-  .navbar {
-    inset: auto 12px calc(10px + env(safe-area-inset-bottom));
-    width: auto;
-    padding-bottom: 0;
-    border-radius: 18px;
-  }
-  .site-shell { margin-bottom: calc(90px + env(safe-area-inset-bottom)); }
-}
 @media (min-width: 1024px) {
   .navbar { box-shadow: var(--glass-edge); }
 }
