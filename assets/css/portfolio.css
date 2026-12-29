@@ -1,10 +1,26 @@
 body {
   color: var(--light-gray);
-  background: radial-gradient(ellipse at 15% 10%, #76552b38, transparent 48rem),
-    radial-gradient(ellipse at 100% 55%, #305b6238, transparent 42rem),
-    radial-gradient(ellipse at 10% 100%, #6b4c2b26, transparent 46rem), #121315;
-  background-attachment: fixed;
+  background: #0e0f12;
   min-height: 100vh;
+}
+
+/* The light that shines through the glass. It stays in place while the page scrolls over it.
+   An element, because iPhones do not support background-attachment: fixed. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 88% 16%, transparent 10.9rem, #ffdb8359 11rem 11.08rem, transparent 11.2rem),
+    radial-gradient(circle at 88% 16%, transparent 14.9rem, #ffdb832e 15rem 15.08rem, transparent 15.2rem),
+    radial-gradient(circle at 4% 88%, transparent 12.9rem, #8fd8de47 13rem 13.08rem, transparent 13.2rem),
+    radial-gradient(circle at 88% 16%, #e0a743b3, #a8712a61 7rem, transparent 17rem),
+    radial-gradient(circle at 4% 88%, #3d9aa694, #23636d57 8rem, transparent 19rem),
+    radial-gradient(circle at 8% 30%, #b7793a70, transparent 15rem),
+    radial-gradient(circle at 96% 72%, #c98f3b66, transparent 14rem),
+    radial-gradient(circle at 50% 52%, #35575e4d, transparent 24rem);
 }
 
 :focus-visible {
@@ -217,6 +233,7 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 }
 
 .timeline-role { font-size: .9rem; color: var(--light-gray); }
+.timeline-list span { color: #ffdb83; }
 .timeline-text { margin-top: 4px; }
 .skills-panel { display: grid; gap: 16px; }
 .skills-panel h3 { margin-bottom: 8px; }
@@ -303,27 +320,65 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   }
 }
 
-/* Dark glass surfaces, with a warm highlight and cooler reflected light. */
+/* Dark glass: clear enough for the light behind it, with a bright edge where light falls on it. */
+:root {
+  --glass-edge: inset 0 1px 0 #ffffff52, inset 1px 0 0 #ffffff1f, inset -1px -1px 0 #ffffff12;
+  --glass-sheen: linear-gradient(155deg, #ffffff26, #ffffff08 30%, #ffffff00 60%, #ffffff0d);
+}
+.sidebar, article, .navbar {
+  border-color: #ffffff1f;
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
 .sidebar, article {
-  background: linear-gradient(155deg, #ffffff13 0%, #ffffff04 36%, #ffffff00 70%), #1e2022b8;
-  border-color: #ffffff24;
-  border-top-color: #ffffff35;
-  box-shadow: inset 0 1px 0 #ffffff15, 0 14px 36px #00000044;
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  backdrop-filter: blur(20px) saturate(135%);
+  background: var(--glass-sheen), #17191e8f;
+  box-shadow: var(--glass-edge), 0 18px 44px #0007;
 }
 .navbar {
-  background: linear-gradient(155deg, #ffffff20, #ffffff04 72%), #1f2225a8;
-  border-color: #ffffff29;
-  border-top-color: #ffffff40;
-  box-shadow: inset 0 1px 0 #ffffff20, 0 -7px 28px #00000038;
-  -webkit-backdrop-filter: blur(24px) saturate(155%);
-  backdrop-filter: blur(24px) saturate(155%);
+  background: var(--glass-sheen), #1c1f249e;
+  box-shadow: var(--glass-edge), 0 10px 30px #0008;
 }
-.hero {
-  background: radial-gradient(ellipse at 92% 18%, #a67d4140, transparent 68%), linear-gradient(145deg, #ffffff11, #ffffff01), #222426a8;
-  box-shadow: inset 0 1px 0 #ffffff1a;
+.hero, .work-card, .focus-card, .skills-panel, .detail-row, .filter-chip, .skill-chips li, .info-content .title,
+.icon-box, .action-quiet, .form-input {
+  border: 1px solid #ffffff1f;
+  background: linear-gradient(150deg, #ffffff1f, #ffffff08 45%, #ffffff0f), #14161a4d;
+  box-shadow: inset 0 1px 0 #ffffff33, 0 6px 18px #0003;
 }
-@media (min-width: 1250px) {
-  .navbar { box-shadow: inset 0 1px 0 #ffffff20; }
+.icon-box::before, .info_more-btn::before { content: none; }
+.info_more-btn {
+  border: solid #ffffff1f;
+  border-width: 0 0 1px 1px;
+  background: linear-gradient(150deg, #ffffff1f, #ffffff08);
+  box-shadow: none;
+  color: #ffdb83;
+}
+.hero { background: linear-gradient(150deg, #ffffff1c, #ffffff05 45%, #ffdb8314), #14161a59; }
+.action-gold {
+  background: linear-gradient(180deg, #ffeab8, #ffd46f);
+  box-shadow: inset 0 1px 0 #fffc, 0 6px 20px #ffdb8338;
+}
+.filter-chip:is([aria-pressed='true'], :hover) {
+  border-color: #ffdb8399;
+  background: linear-gradient(150deg, #ffdb8347, #ffdb8314), #14161a4d;
+  box-shadow: inset 0 1px 0 #ffe6aa73, 0 0 18px #ffdb831f;
+}
+.work-card:is(:hover, :focus-visible), .detail-link:hover {
+  border-color: #ffdb8380;
+  box-shadow: inset 0 1px 0 #ffe6aa66, 0 12px 30px #0006;
+}
+
+@media (max-width: 1023px) {
+  .navbar {
+    inset: auto 12px calc(10px + env(safe-area-inset-bottom));
+    width: auto;
+    padding-bottom: 0;
+    border-radius: 18px;
+  }
+  .site-shell { margin-bottom: calc(90px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1024px) {
+  .navbar { box-shadow: var(--glass-edge); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar, article, .navbar { background: #1c1e22; }
 }
