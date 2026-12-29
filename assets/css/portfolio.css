@@ -1,6 +1,6 @@
 body {
   color: var(--light-gray);
-  background: #0e0f12;
+  background: #111112;
   min-height: 100vh;
 }
 
@@ -14,7 +14,6 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(circle at 88% 12%, #a8712a40, transparent 26rem),
-    radial-gradient(circle at 4% 88%, #2f7f8a38, transparent 26rem),
     radial-gradient(circle at 8% 30%, #b7793a24, transparent 22rem);
 }
 
