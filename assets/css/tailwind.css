@@ -1,0 +1,5 @@
+/* Keep the portfolio's original reset and selector order for visual parity. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import './style.css';
+@import './portfolio.css';
+@import 'tailwindcss/utilities.css' layer(utilities);

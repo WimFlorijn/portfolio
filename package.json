@@ -27,5 +27,9 @@
     "archiver": {
       "readdir-glob": "^4.0.0"
     }
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

@@ -204,16 +204,11 @@ onBeforeUnmount(() => dispose?.())
 </script>
 
 <template>
-  <canvas ref="canvas" aria-hidden="true" />
+  <canvas ref="canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none" />
 </template>
 
 <style scoped>
 canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
   mask-image: linear-gradient(90deg, #0003 40%, #0005 62%, #000 82%);
 }
 @media (max-width: 720px) {
